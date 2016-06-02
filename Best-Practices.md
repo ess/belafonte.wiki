@@ -14,10 +14,16 @@ Keep your app small. A single app class shouldn’t do more than one thing, if y
 
 ### Example ###
 
+This is a pretty simple example, but it is actually a very minimal alteration of a real-world scenario that has been seen recently.
+
+#### BadApp ####
+
+This is the "ssh" command, which supports both connecting to servers and running one-off commands on servers.
+
 ```ruby
 
 class BadApp < Belafonte::App
-  title "ssh"
+  title "bad-app"
   summary "connect to a remote server"
 
   option :command, short: 'c', long: 'command', argument: 'command',
@@ -33,8 +39,31 @@ class BadApp < Belafonte::App
     end
   end
 end
+```
+
+This is how one uses this app:
+
+```
+# Connecting to a server
+
+bad-app some.server.com
+
+# Running a command on a server
+
+bad-app -c 'hostname' some.server.com
+```
+
+That seems too simple to worry about, but what happens when a third, fourth, Nth path is added?
+
+#### BetterApp ####
+
+This is an instance where one could easily point out that the following is a premature optimization, but it also happens that it fits much better with the Belafonte rhythm and prov
+
+```ruby
 
 module BetterApp
+
+  # An application that allows one to open a shell on a remote server
   class Connect < Belafonte::App
     title 'connect'
     summary 'connect to a remote server via SSH'
@@ -46,6 +75,7 @@ module BetterApp
     end
   end
 
+  # An application that allows one to run a command on a remote server
   class Run < Belafonte::App
     title 'run'
     summary 'run a command on a remote server'
@@ -63,8 +93,9 @@ module BetterApp
     end
   end
 
+  # The main entry point for the "better-app" application
   class Main < Belafonte::App
-    title 'ssh'
+    title 'better-app'
     summary 'operations for remote servers'
 
     mount Connect
@@ -72,6 +103,18 @@ module BetterApp
   end
 end
 
+```
+
+While I am admittely biased, I prefer the UX of this implementation:
+
+```
+# connect to a server
+
+better-app connect some.server.com
+
+# run a command on a server
+
+better-app run some.server.com hostname
 ```
 
 ## Keep `handle` Tiny ##
