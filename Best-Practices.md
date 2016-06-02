@@ -5,7 +5,7 @@ Getting started with Belafonte is pretty easy, but as is the case with anything 
 * Arguments are never optional. That is the job of options.
 * Whitespace is cheap. For your own sanity, include as much of it as you like.
 
-## Longer Guidelines ##
+## Longer Guides ##
 
 Since these become pretty big on their own, they're broken up into several pages.
 
