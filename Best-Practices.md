@@ -3,12 +3,14 @@ Getting started with Belafonte is pretty easy, but as is the case with anything 
 ## Quick Tips ##
 
 * Arguments are never optional. That is the job of options.
+* Whitespace is cheap. For your own sanity, include as much of it as you like.
+
 
 ## Do One Thing ##
 
 There is a long tradition (well, going back to the 1970s, at least) that dictates that a command-line application should do one thing, and it should do that one thing well. This applies well to the idea of a Belafonte::App instance.
 
-Keep your app small. A single Belafonte::App shouldn’t do more than one thing, if you can help it. If you find yourself using options and switches to control the flow of your application&apos;s `handle` method, chances are very good that you&apos;d be better served by breaking that App into several smaller apps, then mounting them under a common command name.
+Keep your app small. A single app class shouldn’t do more than one thing, if you can help it. If you find yourself using options and switches to control the flow of your application&apos;s `handle` method, chances are very good that you&apos;d be better served by breaking that App into several smaller apps, then mounting them under a common command name.
 
 ### Example ###
 
@@ -33,32 +35,26 @@ class BadApp < Belafonte::App
 end
 
 module BetterApp
-  class Base < Belafonte::App
-    arg :server
-
-    private
-    def server
-      arg(:server).first
-    end
-  end
-
-  class Connect < Base
+  class Connect < Belafonte::App
     title 'connect'
     summary 'connect to a remote server via SSH'
 
+    arg :server
+
     def handle
-      SSH.connect(server)
+      SSH.connect(arg(:server).first)
     end
   end
 
-  class Run < Base
+  class Run < Belafonte::App
     title 'run'
     summary 'run a command on a remote server'
 
+    arg :server
     arg :remote_command, times: :unlimited
 
     def handle
-      SSH.run(server, remote_command)
+      SSH.run(arg(:server).first, remote_command)
     end
 
     private
