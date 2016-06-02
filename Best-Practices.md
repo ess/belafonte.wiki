@@ -57,7 +57,7 @@ That seems too simple to worry about, but what happens when a third, fourth, Nth
 
 #### BetterApp ####
 
-This is an instance where one could easily point out that the following is a premature optimization, but it also happens that it fits much better with the Belafonte rhythm and prov
+This is an instance where one could easily point out that the following is a premature optimization, but it also happens that it fits much better with the Belafonte rhythm and provides an arguably better user experience.
 
 ```ruby
 
