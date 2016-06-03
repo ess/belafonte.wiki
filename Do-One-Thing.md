@@ -43,11 +43,12 @@ bad-app some.server.com
 bad-app -c 'hostname' some.server.com
 ```
 
-That seems too simple to worry about, but what happens when a third, fourth, Nth path is added?
+That seems too simple to worry about, but what happens when a third, fourth, Nth path is added? Additionally, how hard or easy is it to describe the behavior of this application?
 
 #### BetterApp ####
 
-This is an instance where one could easily point out that the following is a premature optimization, but it also happens that it fits much better with the Belafonte rhythm and provides an arguably better user experience.
+Here, we have created a namespace to contain the entire application, broken both actions out into their own apps, and then wrapped them with a "main" app. This provides arguably better UX than the single-app example, and it is also generally easier to describe the behavior of each part.
+
 
 ```ruby
 
@@ -95,7 +96,7 @@ end
 
 ```
 
-While I am admittedly biased, I prefer the UX of this implementation:
+This is how the app is used:
 
 ```
 # connect to a server
