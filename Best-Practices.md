@@ -4,6 +4,7 @@ Getting started with Belafonte is pretty easy, but as is the case with anything 
 
 * Arguments are never optional. That is the job of options.
 * Whitespace is cheap. For your own sanity, include as much of it as you like.
+* Avoid the urge to autoload and (especially) automount apps.
 
 ## Longer Guides ##
 
